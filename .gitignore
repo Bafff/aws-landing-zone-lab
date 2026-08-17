@@ -1,6 +1,10 @@
 *.tfstate
 *.tfstate.*
 *.tfplan
+tfplan
 .terraform/
 .DS_Store
 .claude/
+
+# Instance configuration (root emails etc.) stays local — see ADR-0003
+terraform.tfvars

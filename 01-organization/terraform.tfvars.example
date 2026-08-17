@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars and fill with real values.
+# terraform.tfvars is gitignored: root emails are account-recovery
+# addresses and never enter version control (see ADR-0003).
+account_emails = {
+  security = "aws-security@example.com"
+  shared   = "aws-shared@example.com"
+  dev      = "aws-dev@example.com"
+  prod     = "aws-prod@example.com"
+}
