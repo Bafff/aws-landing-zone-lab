@@ -34,3 +34,20 @@ module "security_central" {
   management_account_id = data.aws_organizations_organization.this.master_account_id
   member_account_ids    = [for a in data.aws_organizations_organization.this.non_master_accounts : a.id]
 }
+
+# The security account gets the same per-account baseline as everyone else,
+# minus GuardDuty: its detector is managed in security-central and it is the
+# admin, not a member.
+module "account_baseline" {
+  source = "../../modules/account-baseline"
+
+  providers = {
+    aws          = aws
+    aws.security = aws
+  }
+
+  config_bucket               = module.security_central.config_bucket
+  security_detector_id        = module.security_central.security_detector_id
+  create_guardduty_detector   = false
+  enable_guardduty_membership = false
+}
