@@ -6,7 +6,14 @@ provider "aws" {
 resource "aws_organizations_organization" "this" {
   feature_set = "ALL"
 
+  # Keep this list exhaustive: delegation resources (GuardDuty admin account,
+  # RegisterDelegatedAdministrator) can enable trusted access out-of-band, and
+  # any principal missing here would then show up as a perpetual plan diff.
   aws_service_access_principals = [
+    "access-analyzer.amazonaws.com",
+    "cloudtrail.amazonaws.com",
+    "config.amazonaws.com",
+    "guardduty.amazonaws.com",
     "iam.amazonaws.com",
     "sso.amazonaws.com",
   ]
