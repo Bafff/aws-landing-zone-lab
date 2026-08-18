@@ -5,6 +5,16 @@ provider "aws" {
   assume_role {
     role_arn = "arn:aws:iam::982740124722:role/OrganizationAccountAccessRole"
   }
+
+  default_tags {
+    tags = {
+      Application = "landing-zone"
+      Environment = "prod"
+      Owner       = "platform"
+      ManagedBy   = "terraform"
+      Lifecycle   = "permanent"
+    }
+  }
 }
 
 provider "aws" {
@@ -14,6 +24,16 @@ provider "aws" {
 
   assume_role {
     role_arn = "arn:aws:iam::804402640774:role/OrganizationAccountAccessRole"
+  }
+
+  default_tags {
+    tags = {
+      Application = "landing-zone"
+      Environment = "security"
+      Owner       = "platform"
+      ManagedBy   = "terraform"
+      Lifecycle   = "permanent"
+    }
   }
 }
 

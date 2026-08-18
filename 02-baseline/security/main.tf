@@ -10,12 +10,32 @@ provider "aws" {
   assume_role {
     role_arn = "arn:aws:iam::804402640774:role/OrganizationAccountAccessRole"
   }
+
+  default_tags {
+    tags = {
+      Application = "landing-zone"
+      Environment = "security"
+      Owner       = "platform"
+      ManagedBy   = "terraform"
+      Lifecycle   = "permanent"
+    }
+  }
 }
 
 provider "aws" {
   alias   = "management"
   region  = "eu-west-1"
   profile = "lab-mgmt-admin"
+
+  default_tags {
+    tags = {
+      Application = "landing-zone"
+      Environment = "management"
+      Owner       = "platform"
+      ManagedBy   = "terraform"
+      Lifecycle   = "permanent"
+    }
+  }
 }
 
 data "aws_organizations_organization" "this" {

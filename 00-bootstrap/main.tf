@@ -5,6 +5,16 @@ provider "aws" {
   assume_role {
     role_arn = "arn:aws:iam::892278726999:role/OrganizationAccountAccessRole"
   }
+
+  default_tags {
+    tags = {
+      Application = "landing-zone"
+      Environment = "shared"
+      Owner       = "platform"
+      ManagedBy   = "terraform"
+      Lifecycle   = "permanent"
+    }
+  }
 }
 
 resource "aws_s3_bucket" "state" {

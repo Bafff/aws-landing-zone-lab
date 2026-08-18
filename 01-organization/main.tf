@@ -1,6 +1,16 @@
 provider "aws" {
   region  = "eu-west-1"
   profile = "lab-mgmt-admin"
+
+  default_tags {
+    tags = {
+      Application = "landing-zone"
+      Environment = "management"
+      Owner       = "platform"
+      ManagedBy   = "terraform"
+      Lifecycle   = "permanent"
+    }
+  }
 }
 
 resource "aws_organizations_organization" "this" {
