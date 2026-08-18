@@ -1,6 +1,9 @@
 # Copy to terraform.tfvars and fill with real values.
 # terraform.tfvars is gitignored: root emails are account-recovery
-# addresses and never enter version control (see ADR-0003).
+# addresses and usernames are personal data — neither enters version
+# control (see ADR-0003).
+sso_user_name = "user"
+
 account_emails = {
   security = "aws-security@example.com"
   shared   = "aws-shared@example.com"
